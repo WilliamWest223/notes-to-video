@@ -1,17 +1,17 @@
 # Notes → Video (local-first)
 
-Turn messy study notes into a narrated, captioned educational video — running
-**entirely on your own machine**. No cloud LLM, no external TTS, no API keys
-required: a local language model structures the notes, a local diffusion model
-paints each scene, a local neural voice narrates it, and everything is
-assembled into a 1080p MP4.
+Feed it messy study notes and get back a narrated, captioned study video, all
+running **on your own machine**. There's no cloud LLM, no outside TTS service,
+and no API keys. A local language model organizes the notes, a local diffusion
+model paints each scene, a local neural voice reads the script, and everything
+gets put together into a 1080p MP4.
 
-Built by William West as an exercise in standing up a full generative-AI stack
-end to end without renting one.
+Built by William West. I wanted to see if I could stand up a full generative AI
+stack end to end without renting one.
 
 ## How it works
 
-A FastAPI service runs the work in four stages, each of which can be re-run on
+A FastAPI service runs the job in four stages, and you can re-run any stage on
 its own:
 
 ```
@@ -21,22 +21,23 @@ notes ─▶ [A] organize ─▶ [B] script + image prompts ─▶ [C] narrate �
                                    └─▶ Stable Diffusion paints each scene
 ```
 
-- **Stage A — organize.** A local LLM (Llama 3.1 8B via [Ollama](https://ollama.com))
-  turns unstructured notes into clean, titled sections. Output is forced into
-  strict JSON and validated; a deterministic stub keeps the pipeline working
-  even if no model is loaded.
-- **Stage B — script + imagery.** The LLM writes a narration script per screen
-  and an image prompt; **Stable Diffusion 2.1** renders each background locally.
-- **Stage C — narrate.** **XTTS v2** generates neural voiceover on-device.
-- **Stage D — assemble.** MoviePy composites backgrounds, captions, and audio
-  into a 1920×1080 / 30 fps MP4.
+- **Stage A, organize.** A local LLM (Llama 3.1 8B via [Ollama](https://ollama.com))
+  turns unstructured notes into clean sections with titles. The output is forced
+  into strict JSON and validated, and a deterministic stub keeps the pipeline
+  working even if no model is loaded.
+- **Stage B, script and images.** The LLM writes a narration script and an image
+  prompt for each screen, and Stable Diffusion 2.1 renders each background
+  locally.
+- **Stage C, narrate.** XTTS v2 generates the voiceover on your device.
+- **Stage D, assemble.** MoviePy combines the backgrounds, captions, and audio
+  into a 1920×1080, 30 fps MP4.
 
 ## Why local-first
 
-Every model runs on-device, so notes never leave the machine and the whole
-thing works offline. The code is written so each model is swappable from
-`config.py`, and optional hosted providers (OpenAI, etc.) can be dropped in via
-environment variables if you'd rather trade privacy for speed.
+Every model runs on your machine, so your notes never leave it and the whole
+thing works offline. Each model can be swapped out in `config.py`. If you'd
+rather trade privacy for speed, you can drop in hosted providers (OpenAI, etc.)
+through environment variables.
 
 ## Stack
 
@@ -64,7 +65,7 @@ curl -X POST http://localhost:8000/api/video/generate \
   -d '{"notes": "Newton'\''s three laws of motion...", "style": "study"}'
 ```
 
-Model choices (LLM, diffusion, TTS, GPU on/off) all live in `config.py`.
+Model choices (LLM, diffusion, TTS, GPU on or off) all live in `config.py`.
 
 ## Layout
 
