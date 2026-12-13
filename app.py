@@ -114,7 +114,7 @@ async def generate_video(request: GenerateVideoRequest):
         metadata = VideoMetadata(**metadata_dict)
         
         return GenerateVideoResponse(
-            status="completed",
+            status="degraded" if metadata.degraded else "completed",
             video_path=video_path,
             screens=screens,
             structured_notes=structured_notes,

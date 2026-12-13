@@ -59,10 +59,11 @@ def test_generate_video():
     print(f"Status: {response.status_code}")
     result = response.json()
     print(f"Status: {result.get('status')}")
-    if result.get("status") != "completed":
+    if result.get("status") not in ("completed", "degraded"):
         print(f"Error: {result.get('error_message')}")
         return
-    print(f"Video Path: {result.get('video_path')}")
+    print(f"Video: {result.get('video_path')}")
+    print(f"Degraded fallbacks: {result.get('metadata', {}).get('degraded')}")
     print(f"Screen Count: {result.get('metadata', {}).get('screen_count')}")
     print(f"Duration: {result.get('metadata', {}).get('estimated_total_duration_seconds')}s")
 

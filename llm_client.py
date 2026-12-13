@@ -2,6 +2,7 @@
 import json
 from typing import Dict, Any, Optional
 import ollama
+from utils import degraded
 from config import (
     LLM_API_KEY,
     LLM_MODEL,
@@ -82,6 +83,7 @@ def call_llm(
         print(f"[LLM ERROR] And model is installed: ollama pull {OLLAMA_MODEL}")
 
         # Fallback to stubs
+        degraded.note("llm: stub output fallback")
         if "organize" in system_prompt.lower():
             return _stub_organize_notes_response(user_prompt)
         elif "screens" in system_prompt.lower():

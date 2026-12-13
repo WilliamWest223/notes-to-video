@@ -69,11 +69,12 @@ class VideoMetadata(BaseModel):
     estimated_total_duration_seconds: float
     screen_count: int
     generated_at: str
+    degraded: List[str] = Field(default_factory=list, description="Fallbacks used (stub LLM, silent audio, placeholder images)")
 
 
 class GenerateVideoResponse(BaseModel):
     """Response from video generation."""
-    status: Literal["completed", "error"]
+    status: Literal["completed", "degraded", "error"]
     video_path: Optional[str] = None
     screens: Optional[List[VideoScreen]] = None
     structured_notes: Optional[StructuredNotes] = None

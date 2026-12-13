@@ -83,7 +83,8 @@ OLLAMA_BASE_URL = "http://localhost:11434"
 # TTS Model Settings
 TTS_MODEL = "tts_models/multilingual/multi-dataset/xtts_v2"  # Best quality
 TTS_LANGUAGE = "en"
-TTS_SPEAKER_WAV = None  # Use default voice (or path to your voice sample)
+TTS_SPEAKER_WAV = None  # Optional path to a voice sample to clone (overrides TTS_SPEAKER)
+TTS_SPEAKER = "Claribel Dervla"  # Built-in XTTS v2 voice, used when TTS_SPEAKER_WAV is None
 
 # Image Generation Settings
 IMAGE_MODEL = "stabilityai/stable-diffusion-2-1"  # Best quality SD model

@@ -15,6 +15,7 @@ from utils.text_cleaning import clean_notes, extract_topic_from_notes
 from llm_client import organize_notes_with_llm, generate_screens_with_llm
 from tts_client import generate_tts_audio, estimate_audio_duration
 from video_assembler import assemble_video
+from utils import degraded
 from image_generator import generate_images_for_screens
 
 
@@ -177,6 +178,7 @@ def run_full_pipeline(
     
     # Generate timestamp for this run
     timestamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
+    degraded.reset()
     
     try:
         # Stage A: Organize notes
@@ -206,7 +208,8 @@ def run_full_pipeline(
             "target_duration_seconds": target_duration_seconds,
             "estimated_total_duration_seconds": estimated_duration,
             "screen_count": len(screens),
-            "generated_at": timestamp
+            "generated_at": timestamp,
+            "degraded": degraded.snapshot(),
         }
         
         print(f"[PIPELINE] ========================================")

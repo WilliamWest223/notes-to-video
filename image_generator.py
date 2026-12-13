@@ -4,6 +4,8 @@ import torch
 from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
 from PIL import Image
 
+from utils import degraded
+
 from config import (
     IMAGE_MODEL,
     IMAGE_WIDTH,
@@ -106,6 +108,7 @@ def generate_image(prompt: str, output_path: str, screen_id: int) -> str:
     except Exception as e:
         print(f"[IMAGE ERROR] Failed to generate image: {e}")
         print(f"[IMAGE ERROR] Creating placeholder instead")
+        degraded.note("image: placeholder fallback")
 
         # Create a simple colored placeholder
         from PIL import Image, ImageDraw, ImageFont
