@@ -6,7 +6,7 @@ moviepy==1.0.3
 numpy==1.22.0
 scipy==1.11.3
 python-multipart==0.0.6
-requests==2.31.0
+requests==2.33.0
 
 # Local AI - Best Quality Stack
 ollama==0.1.7
