@@ -79,11 +79,11 @@ def generate_image(prompt: str, output_path: str, screen_id: int) -> str:
         pipeline = get_image_pipeline()
 
         # Enhance prompt for educational content
-        enhanced_prompt = f\"{prompt}, high quality, detailed, professional, educational, clean, 4k\"
-        negative_prompt = \"blurry, low quality, distorted, ugly, bad anatomy, watermark, text, signature\"
+        enhanced_prompt = f"{prompt}, high quality, detailed, professional, educational, clean, 4k"
+        negative_prompt = "blurry, low quality, distorted, ugly, bad anatomy, watermark, text, signature"
 
         # Generate image
-        print(f\"[IMAGE] Generating (this takes ~10-30 seconds)...\")
+        print(f"[IMAGE] Generating (this takes ~10-30 seconds)...")
 
         with torch.inference_mode():
             result = pipeline(

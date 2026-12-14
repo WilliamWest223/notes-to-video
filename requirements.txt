@@ -2,18 +2,19 @@ fastapi==0.104.1
 uvicorn==0.24.0
 pydantic==2.5.0
 moviepy==1.0.3
-# numpy pinned lower to satisfy TTS 0.22.0 (requires 1.22.0 on py<=3.10)
-numpy==1.22.0
-scipy==1.11.3
+numpy>=1.26,<2.4
+scipy>=1.13
 python-multipart==0.0.31
 requests==2.33.0
 
 # Local AI - Best Quality Stack
 ollama==0.1.7
-TTS==0.22.0
+# coqui-tts: maintained fork of TTS (same `from TTS.api import TTS`), supports transformers 5
+coqui-tts[codec]==0.28.0
+six  # used by coqui-tts (punctuation.py) but not declared in its metadata
 soundfile==0.12.1
 diffusers==0.38.0
-transformers==4.38.0
+transformers==5.10.1
 torch>=2.0.0
 torchvision
 torchaudio
