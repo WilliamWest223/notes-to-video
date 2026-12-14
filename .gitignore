@@ -9,3 +9,8 @@ output/
 .DS_Store
 models/
 *.safetensors
+
+# project-scaffold
+CLAUDE.local.md
+.claude/settings.local.json
+.hnic/
