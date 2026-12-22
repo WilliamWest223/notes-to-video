@@ -9,10 +9,13 @@ from config import (
     DEFAULT_TTS_SAMPLE_RATE,
     TTS_MODEL,
     TTS_LANGUAGE,
+    TTS_SPEAKER,
+    TTS_SPEAKER_WAV,
     WORDS_PER_SECOND,
     USE_GPU,
 )
 from utils.text_cleaning import estimate_reading_time
+from utils import degraded
 
 # Global TTS model (lazy loaded)
 _tts_model = None
@@ -84,9 +87,16 @@ def generate_tts_audio(script: str, output_path: str) -> str:
             print(f"[TTS] Chunk {i+1}/{len(chunks)}: {len(chunk)} chars")
 
             # Generate audio (returns numpy array)
+            # XTTS v2 is multi-speaker: it needs a cloned voice sample or a built-in speaker
+            voice = (
+                {"speaker_wav": TTS_SPEAKER_WAV}
+                if TTS_SPEAKER_WAV
+                else {"speaker": TTS_SPEAKER}
+            )
             wav = tts.tts(
                 text=chunk,
                 language=TTS_LANGUAGE,
+                **voice,
             )
             audio_segments.append(wav)
 
@@ -118,6 +128,7 @@ def generate_tts_audio(script: str, output_path: str) -> str:
     except Exception as e:
         print(f"[TTS ERROR] Coqui TTS failed: {e}")
         print(f"[TTS ERROR] Falling back to silent audio")
+        degraded.note("tts: silent audio fallback")
 
         # Fallback to silent audio
         duration_seconds = estimate_reading_time(script, WORDS_PER_SECOND)

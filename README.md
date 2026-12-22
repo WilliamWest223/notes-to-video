@@ -35,8 +35,8 @@ notes ─▶ [A] organize ─▶ [B] script + image prompts ─▶ [C] narrate �
 
 Every model runs on-device, so notes never leave the machine and the whole
 thing works offline. The code is written so each model is swappable from
-`config.py`, and optional hosted providers (OpenAI, etc.) can be dropped in via
-environment variables if you'd rather trade privacy for speed.
+`config.py`. Hosted providers are not wired up yet: `llm_client.py` has a
+commented-out stub where one could be added.
 
 ## Stack
 
@@ -53,13 +53,19 @@ pip install -r requirements.txt
 ollama pull llama3.1:8b        # LLM
 # Stable Diffusion + XTTS download on first run
 
-python app.py                  # http://localhost:8000  (Swagger at /docs)
+python app.py                  # http://127.0.0.1:8000  (Swagger at /docs)
 ```
+
+Notes: use Python 3.10 or newer (needed by `coqui-tts` and `transformers` 5). The server binds
+to `127.0.0.1`; set `HOST=0.0.0.0` to expose it, and `CORS_ORIGINS` (comma-separated)
+to allow extra browser origins. If any stage falls back (stub LLM output, silent
+audio, placeholder images), the response status is `degraded` and
+`metadata.degraded` lists what happened.
 
 Generate a video:
 
 ```bash
-curl -X POST http://localhost:8000/api/video/generate \
+curl -X POST http://localhost:8000/api/generate-video \
   -H "Content-Type: application/json" \
   -d '{"notes": "Newton'\''s three laws of motion...", "style": "study"}'
 ```
