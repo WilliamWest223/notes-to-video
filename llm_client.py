@@ -275,6 +275,7 @@ def organize_notes_with_llm(notes: str, topic: Optional[str], style: str) -> Dic
     except json.JSONDecodeError as e:
         print(f"[ERROR] Failed to parse LLM response: {e}")
         print(f"[ERROR] Response was: {response[:500]}")
+        degraded.note("llm: unreadable notes outline, used a placeholder")
         # Return minimal valid structure
         return {
             "topic": topic or "Study Notes",
@@ -308,11 +309,13 @@ def generate_screens_with_llm(
         screens = data.get("screens", []) if isinstance(data, dict) else []
         # Fallback to stub screens if none were returned
         if not screens:
+            degraded.note("llm: no screens returned, used stub screens")
             return json.loads(_stub_generate_screens_response("fallback")).get("screens", [])
         return screens
     except json.JSONDecodeError as e:
         print(f"[ERROR] Failed to parse LLM response: {e}")
         print(f"[ERROR] Response was: {response[:500]}")
+        degraded.note("llm: unreadable screens, used a placeholder")
         # Return minimal valid screens
         return [
             {

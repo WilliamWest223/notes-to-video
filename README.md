@@ -56,7 +56,7 @@ ollama pull llama3.1:8b        # LLM
 python app.py                  # http://127.0.0.1:8000  (Swagger at /docs)
 ```
 
-Notes: use Python 3.9-3.11 (`TTS==0.22.0` does not support 3.12+). The server binds
+Notes: use Python 3.10 or newer (needed by `coqui-tts` and `transformers` 5). The server binds
 to `127.0.0.1`; set `HOST=0.0.0.0` to expose it, and `CORS_ORIGINS` (comma-separated)
 to allow extra browser origins. If any stage falls back (stub LLM output, silent
 audio, placeholder images), the response status is `degraded` and

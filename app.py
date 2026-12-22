@@ -121,7 +121,10 @@ async def generate_video(request: GenerateVideoRequest):
         return GenerateVideoResponse(
             status="degraded" if metadata.degraded else "completed",
             video_path=Path(video_path).name,  # file name only; do not expose server paths
-            screens=screens,
+            screens=[  # file names only, like video_path
+                s.model_copy(update={"background_image_path": Path(s.background_image_path).name}) if s.background_image_path else s
+                for s in screens
+            ],
             structured_notes=structured_notes,
             metadata=metadata
         )
