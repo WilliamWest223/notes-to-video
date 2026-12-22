@@ -2,6 +2,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
+from pathlib import Path
+import os
 import traceback
 
 from models import (
@@ -22,10 +24,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Add CORS middleware (adjust origins for production)
+# CORS: never combine "*" with credentials. Localhost origins (any port) are
+# allowed by default; set CORS_ORIGINS="https://a.example,https://b.example" to add more.
+_extra_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # TODO: Restrict in production
+    allow_origins=_extra_origins,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -78,7 +83,7 @@ async def organize_notes(request: OrganizeNotesRequest):
         print(traceback.format_exc())
         return OrganizeNotesResponse(
             status="error",
-            error_message=f"Failed to organize notes: {str(e)}"
+            error_message="Failed to organize notes. See server logs for details."
         )
 
 
@@ -114,8 +119,8 @@ async def generate_video(request: GenerateVideoRequest):
         metadata = VideoMetadata(**metadata_dict)
         
         return GenerateVideoResponse(
-            status="completed",
-            video_path=video_path,
+            status="degraded" if metadata.degraded else "completed",
+            video_path=Path(video_path).name,  # file name only; do not expose server paths
             screens=screens,
             structured_notes=structured_notes,
             metadata=metadata
@@ -126,7 +131,7 @@ async def generate_video(request: GenerateVideoRequest):
         print(traceback.format_exc())
         return GenerateVideoResponse(
             status="error",
-            error_message=f"Failed to generate video: {str(e)}"
+            error_message="Failed to generate video. See server logs for details."
         )
 
 
@@ -151,4 +156,5 @@ if __name__ == "__main__":
     import uvicorn
     print("Starting Notes-to-Video API server...")
     print("API Documentation will be available at: http://localhost:8000/docs")
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    host = os.environ.get("HOST", "127.0.0.1")  # set HOST=0.0.0.0 to expose on the network
+    uvicorn.run(app, host=host, port=8000)
